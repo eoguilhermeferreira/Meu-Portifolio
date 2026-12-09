@@ -118,7 +118,10 @@ ul, ol { list-style: none; }
   transform: translateY(-12px); opacity: 0;
   transition: transform .35s var(--ease), opacity .35s var(--ease);
 }
-.menu-mobile.open { transform: none; opacity: 1; }
+.menu-mobile:not(.open) { visibility: hidden; pointer-events: none; }
+.menu-mobile[hidden] { display: none; }
+.menu-mobile.open { transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+@media (min-width: 1101px) { .menu-mobile { display: none; } }
 .menu-mobile a {
   display: flex; align-items: baseline; gap: 16px;
   padding: 14px 0;
@@ -608,7 +611,7 @@ ul, ol { list-style: none; }
   text-transform: uppercase;
 }
 .contact-title .star { width: .32em; height: .32em; margin-left: .12em; vertical-align: top; margin-top: .05em; }
-.contact-head p { margin: 20px 0 28px; color: var(--gray); max-width: 42ch; }
+.contact-head p { margin: 34px 0 28px; color: var(--gray); max-width: 42ch; }
 .contact-list li { border-bottom: 1px solid var(--line); }
 .contact-list li:first-child { border-top: 1px solid var(--line); }
 .contact-list a, .contact-list li > div {
@@ -654,6 +657,7 @@ ul, ol { list-style: none; }
 
 /* ---------- Animações ao rolar ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal:not(.in) { pointer-events: none; }
 .js .reveal.in { opacity: 1; transform: none; }
 .js .hero-word .fit { opacity: 0; transform: translateY(30px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
 .js .hero-photo { opacity: 0; transform: translateY(40px); transition: opacity 1.2s var(--ease) .25s, transform 1.4s var(--ease) .25s; }
